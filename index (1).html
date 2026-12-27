@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>a212466_NurFaqihah_DrNorizal_Project2 | StudyBuddy e-Portfolio</title>
+  <meta name="description" content="TTTM2213 Mobile Application Programming e-Portfolio by Nur Faqihah binti Muhamad Faisal (A212466) — StudyBuddy supporting SDG 4: Quality Education.">
+  <style>
+    :root {
+      --sdg-red: #C5192D;
+      --sdg-red-dark: #9B1222;
+      --sdg-red-soft: #FDF2F4;
+      --sdg-red-border: #F4C8CF;
+      --navy: #0F172A;
+      --navy-soft: #1E293B;
+      --slate: #334155;
+      --muted: #64748B;
+      --bg: #FAF9F7;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F4F6;
+      --border: #E2E8F0;
+      --teal: #0F766E;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.09);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --max-w: 1140px;
+      --nav-h: 68px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--slate);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--sdg-red);
+      text-decoration: none;
+      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    a:hover {
+      color: var(--sdg-red-dark);
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid rgba(197, 25, 45, 0.35);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    code, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.88em;
+    }
+
+    .inline-code {
+      background: var(--surface-alt);
+      color: var(--navy);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: var(--navy);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand:hover {
+      color: var(--navy);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--sdg-red), var(--sdg-red-dark));
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(197, 25, 45, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--sdg-red-soft);
+      color: var(--sdg-red);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--navy);
+      padding: 0;
+    }
+
+    /* Sections */
+    section {
+      padding: 4.25rem 0;
+      scroll-margin-top: calc(var(--nav-h) + 8px);
+    }
+
+    .section-alt {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 2.25rem;
+      max-width: 720px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sdg-red);
+      background: var(--sdg-red-soft);
+      border: 1px solid var(--sdg-red-border);
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      line-height: 1.2;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--sdg-red);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(197, 25, 45, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--sdg-red-dark);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .btn-dark {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-dark:hover {
+      background: #1E293B;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--sdg-red-border);
+      background: var(--sdg-red-soft);
+      color: var(--sdg-red);
+    }
+
+    .btn-sm {
+      padding: 0.42rem 0.78rem;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    /* Hero / Profile */
+    .hero {
+      padding: 3.25rem 0 2.75rem;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(197, 25, 45, 0.08), transparent 36%),
+        radial-gradient(circle at 12% 85%, rgba(15, 23, 42, 0.04), transparent 38%),
+        var(--bg);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .portfolio-id-tag {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+      line-height: 1.15;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+    }
+
+    .hero-programme {
+      margin: 0 0 1.1rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--sdg-red);
+    }
+
+    .hero-intro {
+      margin: 0 0 1.25rem;
+      font-size: 1rem;
+      color: var(--slate);
+      max-width: 62ch;
+    }
+
+    .goals-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sdg-red);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .goals-box strong {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+
+    .goals-box p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--slate);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    /* Profile Info Card */
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-md);
+      border-top: 4px solid var(--sdg-red);
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar-wrap {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--sdg-red), #7F1D1D);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+      border: 3px solid var(--sdg-red-soft);
+      position: relative;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-identity h2 {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .profile-identity span {
+      display: inline-block;
+      margin-top: 0.2rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .info-list {
+      display: grid;
+      gap: 0.78rem;
+      margin: 0;
+    }
+
+    .info-row dt {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 0.1rem;
+    }
+
+    .info-row dd {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--navy);
+      word-break: break-word;
+    }
+
+    /* SDG Banner */
+    .sdg-banner {
+      margin-top: 2rem;
+      background: linear-gradient(135deg, var(--sdg-red) 0%, #9B1222 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 1.35rem 1.65rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      box-shadow: 0 10px 26px rgba(197, 25, 45, 0.22);
+    }
+
+    .sdg-number-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .sdg-number-box small {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      opacity: 0.95;
+    }
+
+    .sdg-number-box strong {
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .sdg-banner-text strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .sdg-banner-text p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.93);
+    }
+
+    /* Quick Jump Bar */
+    .quick-nav {
+      margin-top: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .quick-nav-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 0.25rem;
+    }
+
+    .jump-chip {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .jump-chip:hover {
+      border-color: var(--sdg-red);
+      color: var(--sdg-red);
+      background: var(--sdg-red-soft);
+    }
+
+    /* Cards Grid (Labs) */
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .badge-red {
+      background: var(--sdg-red-soft);
+      color: var(--sdg-red);
+      border: 1px solid var(--sdg-red-border);
+    }
+
+    .badge-navy {
+      background: #EEF2F6;
+      color: var(--navy);
+      border: 1px solid #CBD5E1;
+    }
+
+    .badge-teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+
+    .card h3 {
+      margin: 0.45rem 0 0.25rem;
+      font-size: 1.18rem;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Video Wrapper */
+    .video-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .video-embed {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #0F172A;
+      border: 1px solid var(--border);
+    }
+
+    .video-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .video-meta a {
+      font-weight: 600;
+    }
+
+    /* Screenshot Slot (Graceful fallback until user uploads PNGs) */
+    .screenshot-figure {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #F8FAFC;
+    }
+
+    .screenshot-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .screenshot-fallback {
+      display: none;
+      padding: 0.9rem 1rem;
+      background: repeating-linear-gradient(
+        -45deg,
+        #F8FAFC,
+        #F8FAFC 10px,
+        #F1F5F9 10px,
+        #F1F5F9 20px
+      );
+      color: var(--slate);
+      font-size: 0.82rem;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px dashed #CBD5E1;
+    }
+
+    .screenshot-fallback.visible {
+      display: flex;
+    }
+
+    .screenshot-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sdg-red);
+      flex-shrink: 0;
+    }
+
+    .screenshot-figure figcaption {
+      padding: 0.45rem 0.8rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Reflection Box inside Cards */
+    .card-reflection {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      margin-top: auto;
+    }
+
+    .card-reflection strong {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sdg-red);
+      margin-bottom: 0.3rem;
+    }
+
+    .card-reflection p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--slate);
+    }
+
+    /* Projects Layout */
+    .projects-stack {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.85rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .project-card.featured {
+      border-top: 5px solid var(--sdg-red);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .project-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .project-header h3 {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .project-subtitle {
+      margin: 0.3rem 0 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .project-media-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .project-problem {
+      background: var(--sdg-red-soft);
+      border: 1px solid var(--sdg-red-border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+    }
+
+    .project-problem strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sdg-red-dark);
+      margin-bottom: 0.28rem;
+    }
+
+    .project-problem p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .pillar-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+
+    .pillar-box h4 {
+      margin: 0 0 0.35rem;
+      font-size: 0.94rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .pillar-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--sdg-red);
+      flex-shrink: 0;
+    }
+
+    .pillar-box p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--slate);
+      line-height: 1.5;
+    }
+
+    .screen-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .screen-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.24rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .screen-pill.new-screen {
+      background: var(--sdg-red-soft);
+      border-color: var(--sdg-red-border);
+      color: var(--sdg-red-dark);
+    }
+
+    .project-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .repo-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    /* All Links Directory Table */
+    .directory-card {
+      margin-top: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .directory-head {
+      padding: 1.15rem 1.4rem;
+      background: var(--navy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .directory-head h3 {
+      margin: 0;
+      font-size: 1.02rem;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.78rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: #F8FAFC;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Reflection & Journey */
+    .journey-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .reflection-prose {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reflection-prose h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.12rem;
+      color: var(--navy);
+    }
+
+    .reflection-prose p {
+      margin: 0 0 1rem;
+      font-size: 0.96rem;
+      color: var(--slate);
+    }
+
+    .reflection-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline h3 {
+      margin: 0 0 1.15rem;
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+
+    .timeline-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-left: 2px solid var(--sdg-red-border);
+      margin-left: 0.45rem;
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 1.25rem;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 0.36rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--sdg-red);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 2px var(--sdg-red-border);
+    }
+
+    .timeline-item strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--navy);
+    }
+
+    .timeline-item span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skill-group h3 {
+      margin: 0 0 0.85rem;
+      font-size: 0.98rem;
+      color: var(--navy);
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.48rem;
+    }
+
+    .skill-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.34rem 0.72rem;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .skill-tag.highlight {
+      background: var(--sdg-red-soft);
+      border-color: var(--sdg-red-border);
+      color: var(--sdg-red-dark);
+    }
+
+    /* Resources */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .resource-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .resource-card h3 {
+      margin: 0 0 0.7rem;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .resource-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+    }
+
+    .resource-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--slate);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #CBD5E1;
+      padding: 2.25rem 0;
+      border-top: 4px solid var(--sdg-red);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-meta strong {
+      color: #FFFFFF;
+      display: block;
+      font-size: 0.98rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .footer-meta span {
+      font-size: 0.85rem;
+      color: #94A3B8;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+
+    .footer-links a {
+      color: #E2E8F0;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: #FDA4AF;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .project-media-grid,
+      .journey-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        background: #FFFFFF;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.75rem 1.25rem 1rem;
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 0.65rem 0.85rem;
+      }
+
+      .sdg-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+      }
+
+      .project-card {
+        padding: 1.3rem;
+      }
+
+      section {
+        padding: 3.15rem 0;
+      }
+
+      .labs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .card, .btn {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="StudyBuddy e-Portfolio Home">
+        <span class="brand-mark" aria-hidden="true">NF</span>
+        <span class="brand-text">
+          <span class="brand-title">StudyBuddy e-Portfolio</span>
+          <span class="brand-sub">A212466 &middot; TTTM2213</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#labs">Labs</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#resources">Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME / STUDENT PROFILE -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="portfolio-id-tag">a212466_NurFaqihah_DrNorizal_Project2</span>
+            <h1>Nur Faqihah binti Muhamad Faisal</h1>
+            <p class="hero-programme">Bachelor of Computer Science (Hons) Majoring in Network Technology</p>
+            <p class="hero-intro">
+              Welcome to my <strong>TTTM2213 Mobile Application Programming</strong> e-Portfolio. Over the semester, I progressed from building single-screen Jetpack Compose interfaces in Lab 1 to designing <strong>StudyBuddy</strong>—a connected, offline-ready, and hardware-aware Android application powered by Room, Firebase Firestore, a REST Web API, and an Ambient Light Sensor.
+            </p>
+
+            <div class="goals-box">
+              <strong>Learning Goals</strong>
+              <p>To strengthen practical Android development skills in Kotlin and Jetpack Compose, understand how local databases interact with real-time cloud services and REST APIs, and apply network-oriented thinking to build reliable mobile apps that continue working gracefully even with limited connectivity.</p>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">View StudyBuddy Projects</a>
+              <a href="#labs" class="btn btn-outline">Browse Labs 1&ndash;5</a>
+              <a href="https://github.com/a212466-nurfaqihah" target="_blank" rel="noopener noreferrer" class="btn btn-dark">GitHub Profile &#8599;</a>
+            </div>
+          </div>
+
+          <aside class="profile-card" aria-label="Student profile details">
+            <div class="profile-top">
+              <div class="avatar-wrap" aria-hidden="true">
+                <img src="./profile.jpg" alt="Portrait of Nur Faqihah binti Muhamad Faisal" onerror="this.remove();">
+                <span>NF</span>
+              </div>
+              <div class="profile-identity">
+                <h2>Student Profile</h2>
+                <span>TTTM2213 &middot; Session 2026</span>
+              </div>
+            </div>
+
+            <dl class="info-list">
+              <div class="info-row">
+                <dt>Full Name</dt>
+                <dd>Nur Faqihah binti Muhamad Faisal</dd>
+              </div>
+              <div class="info-row">
+                <dt>Matric No.</dt>
+                <dd class="mono">A212466</dd>
+              </div>
+              <div class="info-row">
+                <dt>Programme</dt>
+                <dd>Bachelor of Computer Science (Hons) Majoring in Network Technology</dd>
+              </div>
+              <div class="info-row">
+                <dt>Instructor</dt>
+                <dd>Dr. Mohamad Norizal bin Abdullah</dd>
+              </div>
+              <div class="info-row">
+                <dt>Project App</dt>
+                <dd>StudyBuddy (SDG 4: Quality Education)</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <!-- SDG 4 One-line Statement -->
+        <div class="sdg-banner" role="region" aria-label="Selected Sustainable Development Goal">
+          <div class="sdg-number-box" aria-hidden="true">
+            <small>SDG</small>
+            <strong>4</strong>
+          </div>
+          <div class="sdg-banner-text">
+            <strong>SDG 4: Quality Education</strong>
+            <p>Quality education matters to me because organized study tools, instant academic references, peer knowledge sharing, and healthier lighting habits empower every student to learn more effectively—even offline.</p>
+          </div>
+        </div>
+
+        <!-- Fast Access (≤ 2 clicks to every deliverable) -->
+        <div class="quick-nav" aria-label="Quick section jump">
+          <span class="quick-nav-label">Quick Jump:</span>
+          <a href="#lab1" class="jump-chip">Lab 1</a>
+          <a href="#lab2" class="jump-chip">Lab 2</a>
+          <a href="#lab3" class="jump-chip">Lab 3</a>
+          <a href="#lab4" class="jump-chip">Lab 4</a>
+          <a href="#lab5" class="jump-chip">Lab 5</a>
+          <a href="#project1" class="jump-chip">Project 1</a>
+          <a href="#project2" class="jump-chip">Project 2</a>
+          <a href="#repositories" class="jump-chip">All Links</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB SUBMISSIONS -->
+    <section id="labs" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Weekly Progression</span>
+          <h2 class="section-title">Lab Submissions (Lab 1&ndash;5)</h2>
+          <p class="section-desc">Each lab builds a core Android pillar—from declarative Jetpack Compose layouts to persistent offline storage with Room Database. Every demo video is hosted on YouTube as Unlisted.</p>
+        </div>
+
+        <div class="labs-grid">
+          <!-- Lab 1 -->
+          <article id="lab1" class="card">
+            <div class="card-top">
+              <div>
+                <span class="badge badge-red">Lab 01 &middot; UI</span>
+                <h3>Jetpack Compose UI Basics</h3>
+                <p class="card-desc">Building foundational layouts, typography, and structured screen components in Kotlin.</p>
+              </div>
+            </div>
+
+            <div class="video-box">
+              <div class="video-embed">
+                <iframe
+                  src="https://www.youtube.com/embed/9UTH0hEn4M4"
+                  title="Lab 1 UI Demonstration Video - Nur Faqihah A212466"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                  loading="lazy">
+                </iframe>
+              </div>
+              <div class="video-meta">
+                <span>YouTube (Unlisted)</span>
+                <a href="https://youtu.be/9UTH0hEn4M4" target="_blank" rel="noopener noreferrer">Watch on YouTube &#8599;</a>
+              </div>
+            </div>
+
+            <figure class="screenshot-figure">
+              <img class="screenshot-img" src="./screenshots/lab1.png" alt="Lab 1 Jetpack Compose UI screenshot" loading="lazy" onerror="handleScreenshotFallback(this)">
+              <div class="screenshot-fallback">
+                <span class="screenshot-icon" aria-hidden="true">&#128247;</span>
+                <span><strong>Screenshot slot:</strong> Upload <code class="inline-code">screenshots/lab1.png</code> to display your labelled Lab 1 UI capture here.</span>
+              </div>
+              <figcaption>
+                <span><strong>Figure 1:</strong> Lab 1 &mdash; Compose UI Layout</span>
+                <span>Android Emulator / Device</span>
+              </figcaption>
+            </figure>
+
+            <div class="card-reflection">
+              <strong>Reflection</strong>
+              <p>Lab 1 introduced me to declarative UI development with Jetpack Compose, where screens are built directly through composable functions instead of separate XML files. I learned how to arrange content cleanly using rows, columns, padding, and modifiers while previewing layout adjustments quickly. This foundation made every subsequent lab much easier to structure and read.</p>
+            </div>
+          </article>
+
+          <!-- Lab 2 -->
+          <article id="lab2" class="card">
+            <div class="card-top">
+              <div>
+                <span class="badge badge-red">Lab 02 &middot; Interaction</span>
+                <h3>User Interaction &amp; State</h3>
+                <p class="card-desc">Handling inputs, clickable actions, and reactive UI updates with Compose state.</p>
+              </div>
+            </div>
+
+            <div class="video-box">
+              <div class="video-embed">
+                <iframe
+                  src="https://www.youtube.com/embed/7STodKMAA7M"
+                  title="Lab 2 Interaction Demonstration Video - Nur Faqihah A212466"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                  loading="lazy">
+                </iframe>
+              </div>
+              <div class="video-meta">
+                <span>YouTube (Unlisted)</span>
+                <a href="https://youtu.be/7STodKMAA7M" target="_blank" rel="noopener noreferrer">Watch on YouTube &#8599;</a>
+              </div>
+            </div>
+
+            <figure class="screenshot-figure">
+              <img class="screenshot-img" src="./screenshots/lab2.png" alt="Lab 2 user interaction and state screenshot" loading="lazy" onerror="handleScreenshotFallback(this)">
+              <div class="screenshot-fallback">
+                <span class="screenshot-icon" aria-hidden="true">&#128247;</span>
+                <span><strong>Screenshot slot:</strong> Upload <code class="inline-code">screenshots/lab2.png</code> to display your labelled Lab 2 interaction capture here.</span>
+              </div>
+              <figcaption>
+                <span><strong>Figure 2:</strong> Lab 2 &mdash; Interactive State Handling</span>
+                <span>Android Emulator / Device</span>
+              </figcaption>
+            </figure>
+
+            <div class="card-reflection">
+              <strong>Reflection</strong>
+              <p>In Lab 2, I shifted from static screens to responsive, interactive interfaces powered by reactive state. Understanding how Compose automatically triggers recomposition whenever a state value changes helped me eliminate manual view updates. It also taught me to keep user inputs predictable and clear so the UI always mirrors the current app data.</p>
+            </div>
+          </article>
+
+          <!-- Lab 3 -->
+          <article id="lab3" class="card">
+            <div class="card-top">
+              <div>
+                <span class="badge badge-red">Lab 03 &middot; Material Design</span>
+                <h3>Material Design 3 Styling</h3>
+                <p class="card-desc">Applying cohesive colour palettes, typography, cards, and clean visual hierarchy.</p>
+              </div>
+            </div>
+
+            <div class="video-box">
+              <div class="video-embed">
+                <iframe
+                  src="https://www.youtube.com/embed/CwKXQkrPKsA"
+                  title="Lab 3 Material Design Demonstration Video - Nur Faqihah A212466"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                  loading="lazy">
+                </iframe>
+              </div>
+              <div class="video-meta">
+                <span>YouTube (Unlisted)</span>
+                <a href="https://youtu.be/CwKXQkrPKsA" target="_blank" rel="noopener noreferrer">Watch on YouTube &#8599;</a>
+              </div>
+            </div>
+
+            <figure class="screenshot-figure">
+              <img class="screenshot-img" src="./screenshots/lab3.png" alt="Lab 3 Material Design 3 themed UI screenshot" loading="lazy" onerror="handleScreenshotFallback(this)">
+              <div class="screenshot-fallback">
+                <span class="screenshot-icon" aria-hidden="true">&#128247;</span>
+                <span><strong>Screenshot slot:</strong> Upload <code class="inline-code">screenshots/lab3.png</code> to display your labelled Lab 3 Material Design capture here.</span>
+              </div>
+              <figcaption>
+                <span><strong>Figure 3:</strong> Lab 3 &mdash; Material Design 3 Components</span>
+                <span>Android Emulator / Device</span>
+              </figcaption>
+            </figure>
+
+            <div class="card-reflection">
+              <strong>Reflection</strong>
+              <p>Lab 3 sharpened my eye for usability and consistency through Material Design 3 theming, spacing, and card elevation. By centralizing colour and typography tokens instead of hardcoding styles, maintaining visual harmony across components became far simpler. These principles directly shaped the clean layout and readability of StudyBuddy.</p>
+            </div>
+          </article>
+
+          <!-- Lab 4 -->
+          <article id="lab4" class="card">
+            <div class="card-top">
+              <div>
+                <span class="badge badge-red">Lab 04 &middot; Navigation</span>
+                <h3>Multi-Screen Navigation</h3>
+                <p class="card-desc">Connecting screens with Compose Navigation and sharing data cleanly across routes.</p>
+              </div>
+            </div>
+
+            <div class="video-box">
+              <div class="video-embed">
+                <iframe
+                  src="https://www.youtube.com/embed/tvS3cf29fy4"
+                  title="Lab 4 Navigation Demonstration Video - Nur Faqihah A212466"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                  loading="lazy">
+                </iframe>
+              </div>
+              <div class="video-meta">
+                <span>YouTube (Unlisted)</span>
+                <a href="https://youtu.be/tvS3cf29fy4" target="_blank" rel="noopener noreferrer">Watch on YouTube &#8599;</a>
+              </div>
+            </div>
+
+            <figure class="screenshot-figure">
+              <img class="screenshot-img" src="./screenshots/lab4.png" alt="Lab 4 multi-screen navigation screenshot" loading="lazy" onerror="handleScreenshotFallback(this)">
+              <div class="screenshot-fallback">
+                <span class="screenshot-icon" aria-hidden="true">&#128247;</span>
+                <span><strong>Screenshot slot:</strong> Upload <code class="inline-code">screenshots/lab4.png</code> to display your labelled Lab 4 navigation capture here.</span>
+              </div>
+              <figcaption>
+                <span><strong>Figure 4:</strong> Lab 4 &mdash; Navigation &amp; Shared State</span>
+                <span>Android Emulator / Device</span>
+              </figcaption>
+            </figure>
+
+            <div class="card-reflection">
+              <strong>Reflection</strong>
+              <p>Lab 4 taught me how to organize a realistic multi-screen flow using Jetpack Compose Navigation and manage back-stack transitions smoothly. Separating state into a shared ViewModel prevented data from disappearing when switching between destinations. This exact navigation architecture became the backbone for StudyBuddy Project 1's five-screen workflow.</p>
+            </div>
+          </article>
+
+          <!-- Lab 5 -->
+          <article id="lab5" class="card">
+            <div class="card-top">
+              <div>
+                <span class="badge badge-red">Lab 05 &middot; Room DB</span>
+                <h3>Local Persistence with Room</h3>
+                <p class="card-desc">Storing and querying personal data permanently on-device using Room (<code class="inline-code">@Entity</code>, <code class="inline-code">@Dao</code>, <code class="inline-code">@Database</code>).</p>
+              </div>
+            </div>
+
+            <div class="video-box">
+              <div class="video-embed">
+                <iframe
+                  src="https://www.youtube.com/embed/NeP_zNn-wxw"
+                  title="Lab 5 Room Database Demonstration Video - Nur Faqihah A212466"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                  loading="lazy">
+                </iframe>
+              </div>
+              <div class="video-meta">
+                <span>YouTube (Unlisted)</span>
+                <a href="https://youtu.be/NeP_zNn-wxw" target="_blank" rel="noopener noreferrer">Watch on YouTube &#8599;</a>
+              </div>
+            </div>
+
+            <figure class="screenshot-figure">
+              <img class="screenshot-img" src="./screenshots/lab5.png" alt="Lab 5 Room local database persistence screenshot" loading="lazy" onerror="handleScreenshotFallback(this)">
+              <div class="screenshot-fallback">
+                <span class="screenshot-icon" aria-hidden="true">&#128247;</span>
+                <span><strong>Screenshot slot:</strong> Upload <code class="inline-code">screenshots/lab5.png</code> to display your labelled Lab 5 Room database capture here.</span>
+              </div>
+              <figcaption>
+                <span><strong>Figure 5:</strong> Lab 5 &mdash; Room Offline Storage</span>
+                <span>Android Emulator / Device</span>
+              </figcaption>
+            </figure>
+
+            <div class="card-reflection">
+              <strong>Reflection</strong>
+              <p>Lab 5 bridged the gap between temporary in-memory state and true permanent storage by introducing Room Database. Writing structured <code class="inline-code">@Entity</code> tables, <code class="inline-code">@Dao</code> queries, and <code class="inline-code">@Database</code> setup gave me confidence in keeping user data intact after app restarts and without internet access. In Project 2, Room ensures students never lose their personal study plans or notes offline.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT SUBMISSIONS -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Capstone Applications</span>
+          <h2 class="section-title">Project 1 &amp; Project 2: StudyBuddy</h2>
+          <p class="section-desc">Tracking the evolution of StudyBuddy from a 5-screen local Jetpack Compose companion into a 7-screen connected app integrating Room, Firebase Firestore, a REST Web API, and the Ambient Light Sensor.</p>
+        </div>
+
+        <div class="projects-stack">
+          <!-- PROJECT 1 -->
+          <article id="project1" class="project-card">
+            <div class="project-header">
+              <div>
+                <div class="project-badges">
+                  <span class="badge badge-navy">Project 01</span>
+                  <span class="badge badge-red">SDG 4: Quality Education</span>
+                  <span class="badge badge-navy">Lab 4 + Working Features</span>
+                  <span class="badge badge-navy">5 Screens</span>
+                </div>
+                <h3>StudyBuddy &mdash; Project 1</h3>
+                <p class="project-subtitle">Multi-screen study companion built with Jetpack Compose Navigation and shared ViewModel state.</p>
+              </div>
+              <a href="https://github.com/a212466-nurfaqihah/a212466_NurFaqihah_DrNorizal_Project1" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+                View on GitHub &#8599;
+              </a>
+            </div>
+
+            <div class="project-problem">
+              <strong>Problem Statement</strong>
+              <p>University students often scatter their schedules, lecture topics, practice materials, and notes across multiple disconnected apps, making daily revision harder to organize. StudyBuddy Project 1 unifies these essential study workflows inside a single five-screen Jetpack Compose application with consistent navigation and shared state.</p>
+            </div>
+
+            <div class="screen-pills" aria-label="Project 1 screens">
+              <strong style="font-size:0.8rem; color:var(--muted); margin-right:0.2rem;">5 Screens:</strong>
+              <span class="screen-pill">1. Home</span>
+              <span class="screen-pill">2. Plan</span>
+              <span class="screen-pill">3. Lecture</span>
+              <span class="screen-pill">4. Practice</span>
+              <span class="screen-pill">5. Notes</span>
+            </div>
+
+            <div class="project-media-grid">
+              <div class="video-box">
+                <div class="video-embed">
+                  <iframe
+                    src="https://www.youtube.com/embed/ASxrtsjXQJQ"
+                    title="Project 1 StudyBuddy VSR Video - Nur Faqihah A212466"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                    loading="lazy">
+                  </iframe>
+                </div>
+                <div class="video-meta">
+                  <span>Project 1 VSR &middot; YouTube (Unlisted)</span>
+                  <a href="https://youtu.be/ASxrtsjXQJQ" target="_blank" rel="noopener noreferrer">Watch on YouTube &#8599;</a>
+                </div>
+              </div>
+
+              <figure class="screenshot-figure">
+                <img class="screenshot-img" src="./screenshots/project1.png" alt="StudyBuddy Project 1 multi-screen app screenshot" loading="lazy" onerror="handleScreenshotFallback(this)">
+                <div class="screenshot-fallback">
+                  <span class="screenshot-icon" aria-hidden="true">&#128247;</span>
+                  <span><strong>Screenshot slot:</strong> Upload <code class="inline-code">screenshots/project1.png</code> to showcase Project 1 screens.</span>
+                </div>
+                <figcaption>
+                  <span><strong>Project 1:</strong> StudyBuddy 5-Screen UI</span>
+                  <span>Jetpack Compose</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="card-reflection">
+              <strong>Lessons Learned</strong>
+              <p>Building Project 1 taught me how important early architectural planning is when linking five interactive screens through a shared <code class="inline-code">ViewModel</code>. I learned to break complex screens into reusable composable components and keep navigation routes tidy so state stays synchronized as users move back and forth. It also highlighted the limitation of in-memory data—motivating the jump to Room, Firebase, REST APIs, and hardware sensors in Project 2.</p>
+            </div>
+
+            <div class="project-footer-row">
+              <span class="repo-path">github.com/a212466-nurfaqihah/a212466_NurFaqihah_DrNorizal_Project1</span>
+              <a href="https://github.com/a212466-nurfaqihah/a212466_NurFaqihah_DrNorizal_Project1" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open Repository &#8599;</a>
+            </div>
+          </article>
+
+          <!-- PROJECT 2 -->
+          <article id="project2" class="project-card featured">
+            <div class="project-header">
+              <div>
+                <div class="project-badges">
+                  <span class="badge badge-red">Project 02 &middot; Featured</span>
+                  <span class="badge badge-red">SDG 4: Quality Education</span>
+                  <span class="badge badge-teal">Offline-Aware</span>
+                  <span class="badge badge-navy">7 Screens &middot; 4 Technical Pillars</span>
+                </div>
+                <h3>StudyBuddy &mdash; Project 2</h3>
+                <p class="project-subtitle">Lab 5 + 2 New Screens + Room Database + Firebase Firestore + Free Dictionary REST API + Ambient Light Sensor.</p>
+              </div>
+              <a href="https://github.com/a212466-nurfaqihah/a212466_NurFaqihah_DrNorizal_Project2" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                View on GitHub &#8599;
+              </a>
+            </div>
+
+            <div class="project-problem">
+              <strong>Problem Statement</strong>
+              <p>Students still face gaps beyond simple organization: losing unsaved study data without persistence, lacking real-time peer tips, spending time switching apps to look up unfamiliar academic vocabulary, and studying under dim or overly bright lighting that strains their eyes. StudyBuddy Project 2 expands into seven screens combining offline storage, live cloud sharing, instant dictionary lookups, and ambient light monitoring.</p>
+            </div>
+
+            <div class="screen-pills" aria-label="Project 2 screens">
+              <strong style="font-size:0.8rem; color:var(--muted); margin-right:0.2rem;">7 Screens:</strong>
+              <span class="screen-pill">1. Home (+ Eye-Care Monitor)</span>
+              <span class="screen-pill">2. Plan</span>
+              <span class="screen-pill">3. Lecture</span>
+              <span class="screen-pill">4. Practice</span>
+              <span class="screen-pill">5. Notes</span>
+              <span class="screen-pill new-screen">6. Community Hub (New)</span>
+              <span class="screen-pill new-screen">7. Smart Dictionary (New)</span>
+            </div>
+
+            <!-- Four Technical Pillars -->
+            <div class="pillars-grid" aria-label="Four technical pillars implemented in StudyBuddy Project 2">
+              <div class="pillar-box">
+                <h4><span class="pillar-dot" aria-hidden="true"></span>Room Database</h4>
+                <p>Permanent local storage for personal study data via <code class="inline-code">@Entity</code>, <code class="inline-code">@Dao</code> (<code class="inline-code">@Insert</code>, <code class="inline-code">@Query</code>), and <code class="inline-code">@Database</code> wired through <code class="inline-code">StudyBuddyViewModel.kt</code>. Works 100% offline.</p>
+              </div>
+              <div class="pillar-box">
+                <h4><span class="pillar-dot" aria-hidden="true"></span>Firebase Firestore</h4>
+                <p>Powers <code class="inline-code">CommunityScreen.kt</code> using BoM <code class="inline-code">35.3.0</code> with real-time observation (<code class="inline-code">startObservingCommunity()</code>), posting (<code class="inline-code">shareToCommunity()</code>), and deletion (<code class="inline-code">deleteCommunityPost()</code>). Includes default offline cache.</p>
+              </div>
+              <div class="pillar-box">
+                <h4><span class="pillar-dot" aria-hidden="true"></span>Dictionary Web API</h4>
+                <p><code class="inline-code">DictionaryScreen.kt</code> calls Free Dictionary API via HTTP <code class="inline-code">GET</code> using <code class="inline-code">HttpURLConnection</code> inside <code class="inline-code">withContext(Dispatchers.IO)</code>, then parses JSON with <code class="inline-code">org.json</code> (<code class="inline-code">JSONArray</code>).</p>
+              </div>
+              <div class="pillar-box">
+                <h4><span class="pillar-dot" aria-hidden="true"></span>Ambient Light Sensor</h4>
+                <p><code class="inline-code">LightSensorMonitor.kt</code> reads <code class="inline-code">Sensor.TYPE_LIGHT</code> (no manifest permission needed) inside <code class="inline-code">EyeCareLightCard()</code> with lifecycle-aware <code class="inline-code">ON_RESUME</code>/<code class="inline-code">ON_PAUSE</code>: Too Dim (&lt;100), Optimal (100&ndash;1,000), Very Bright (&gt;1,000 lux).</p>
+              </div>
+            </div>
+
+            <div class="project-media-grid">
+              <div class="video-box">
+                <div class="video-embed">
+                  <iframe
+                    src="https://www.youtube.com/embed/GqyQvnai8Oc"
+                    title="Project 2 StudyBuddy VSR Video - Nur Faqihah A212466"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                    loading="lazy">
+                  </iframe>
+                </div>
+                <div class="video-meta">
+                  <span>Project 2 VSR (Max 3 min) &middot; YouTube (Unlisted)</span>
+                  <a href="https://youtu.be/GqyQvnai8Oc" target="_blank" rel="noopener noreferrer">Watch on YouTube &#8599;</a>
+                </div>
+              </div>
+
+              <figure class="screenshot-figure">
+                <img class="screenshot-img" src="./screenshots/project2.png" alt="StudyBuddy Project 2 screens with Eye-Care Monitor, Community Hub, and Smart Dictionary" loading="lazy" onerror="handleScreenshotFallback(this)">
+                <div class="screenshot-fallback">
+                  <span class="screenshot-icon" aria-hidden="true">&#128247;</span>
+                  <span><strong>Screenshot slot:</strong> Upload <code class="inline-code">screenshots/project2.png</code> to showcase Eye-Care, Community, and Dictionary screens.</span>
+                </div>
+                <figcaption>
+                  <span><strong>Project 2:</strong> 7-Screen Upgraded StudyBuddy</span>
+                  <span>Room &middot; Firestore &middot; API &middot; Sensor</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="card-reflection">
+              <strong>Lessons Learned</strong>
+              <p>Integrating four distinct pillars in one app taught me how mobile features depend on threading, lifecycles, and connectivity. Moving HTTP <code class="inline-code">GET</code> requests onto <code class="inline-code">Dispatchers.IO</code> prevented UI freezes, unregistering <code class="inline-code">Sensor.TYPE_LIGHT</code> on <code class="inline-code">ON_PAUSE</code> conserved battery, and understanding Firestore's real-time listener and offline cache showed how cloud data stays synchronized without manual refreshes. Debugging a Kotlin metadata mismatch between versions <code class="inline-code">2.4.0</code> and <code class="inline-code">2.2.0</code> (resolved by commenting out <code class="inline-code">firebase-analytics</code>) also strengthened my Gradle troubleshooting skills.</p>
+            </div>
+
+            <div class="project-footer-row">
+              <span class="repo-path">github.com/a212466-nurfaqihah/a212466_NurFaqihah_DrNorizal_Project2</span>
+              <a href="https://github.com/a212466-nurfaqihah/a212466_NurFaqihah_DrNorizal_Project2" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open Repository &#8599;</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Complete Repository & Video Directory -->
+        <div id="repositories" class="directory-card">
+          <div class="directory-head">
+            <h3>Lab &amp; Project Links Directory</h3>
+            <a href="https://github.com/a212466-nurfaqihah" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">GitHub Account &#8599;</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Submission</th>
+                  <th>Focus Area</th>
+                  <th>Video (YouTube Unlisted)</th>
+                  <th>Source Code (GitHub)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Lab 1</strong></td>
+                  <td>Compose UI Basics</td>
+                  <td><a href="https://youtu.be/9UTH0hEn4M4" target="_blank" rel="noopener noreferrer">youtu.be/9UTH0hEn4M4 &#8599;</a></td>
+                  <td><span style="color:var(--muted);">Submitted via video demo</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Lab 2</strong></td>
+                  <td>User Interaction &amp; State</td>
+                  <td><a href="https://youtu.be/7STodKMAA7M" target="_blank" rel="noopener noreferrer">youtu.be/7STodKMAA7M &#8599;</a></td>
+                  <td><span style="color:var(--muted);">Submitted via video demo</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Lab 3</strong></td>
+                  <td>Material Design 3</td>
+                  <td><a href="https://youtu.be/CwKXQkrPKsA" target="_blank" rel="noopener noreferrer">youtu.be/CwKXQkrPKsA &#8599;</a></td>
+                  <td><span style="color:var(--muted);">Submitted via video demo</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Lab 4</strong></td>
+                  <td>Multi-Screen Navigation</td>
+                  <td><a href="https://youtu.be/tvS3cf29fy4" target="_blank" rel="noopener noreferrer">youtu.be/tvS3cf29fy4 &#8599;</a></td>
+                  <td><span style="color:var(--muted);">Submitted via video demo</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Lab 5</strong></td>
+                  <td>Room Local Database</td>
+                  <td><a href="https://youtu.be/NeP_zNn-wxw" target="_blank" rel="noopener noreferrer">youtu.be/NeP_zNn-wxw &#8599;</a></td>
+                  <td><span style="color:var(--muted);">Submitted via video demo</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Project 1</strong></td>
+                  <td>StudyBuddy (5 Screens &middot; Navigation)</td>
+                  <td><a href="https://youtu.be/ASxrtsjXQJQ" target="_blank" rel="noopener noreferrer">youtu.be/ASxrtsjXQJQ &#8599;</a></td>
+                  <td><a href="https://github.com/a212466-nurfaqihah/a212466_NurFaqihah_DrNorizal_Project1" target="_blank" rel="noopener noreferrer">Project 1 Repo &#8599;</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Project 2</strong></td>
+                  <td>StudyBuddy (7 Screens &middot; Room, Cloud, API, Sensor)</td>
+                  <td><a href="https://youtu.be/GqyQvnai8Oc" target="_blank" rel="noopener noreferrer">youtu.be/GqyQvnai8Oc &#8599;</a></td>
+                  <td><a href="https://github.com/a212466-nurfaqihah/a212466_NurFaqihah_DrNorizal_Project2" target="_blank" rel="noopener noreferrer">Project 2 Repo &#8599;</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFLECTION & LEARNING JOURNEY -->
+    <section id="reflection" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Growth &amp; Perspective</span>
+          <h2 class="section-title">Reflection &amp; Learning Journey</h2>
+          <p class="section-desc">How weekly labs built the technical foundation for turning a simple academic UI into a resilient, real-world Android application aligned with SDG 4.</p>
+        </div>
+
+        <div class="journey-grid">
+          <div class="reflection-prose">
+            <h3>From First Composable to Connected Mobile App</h3>
+            <p>
+              Looking back from <strong>Lab 1 to Project 2</strong>, my biggest shift has been moving from thinking about individual screens to thinking about complete mobile systems. At the start of the semester, simply aligning cards and managing button state in Jetpack Compose felt like a milestone. By Project 2, I was coordinating local SQLite persistence through Room, real-time cloud updates from Firebase Firestore, asynchronous HTTP <code class="inline-code">GET</code> requests against a public REST API, and live hardware readings from the Ambient Light Sensor—all inside one cohesive seven-screen flow.
+            </p>
+            <p>
+              <strong>Real Challenges That Taught Me the Most:</strong> One key hurdle was keeping the app stable during Gradle dependency integration, where a Kotlin metadata version incompatibility (<code class="inline-code">2.4.0</code> vs <code class="inline-code">2.2.0</code>) broke the build until I isolated and commented out the unused <code class="inline-code">firebase-analytics</code> dependency. Another challenge was understanding asynchronous networking and sensor lifecycles: calling the Free Dictionary API directly on the main thread risks crashing the app, so moving <code class="inline-code">HttpURLConnection</code> work onto <code class="inline-code">Dispatchers.IO</code> with graceful error handling for missing words (<code class="inline-code">404</code>) and offline states was essential. Similarly, wrapping <code class="inline-code">LightSensorMonitor</code> inside <code class="inline-code">DisposableEffect</code> (<code class="inline-code">ON_RESUME</code> / <code class="inline-code">ON_PAUSE</code>) taught me to design hardware features responsibly without draining device battery.
+            </p>
+            <p>
+              <strong>Connecting Network Technology &amp; SDG 4 Impact:</strong> As a Network Technology student, seeing how offline-first Room storage, Firestore's default caching and real-time listeners, and HTTP <code class="inline-code">GET</code> API traffic behave with and without internet gave classroom networking concepts immediate meaning. Designing StudyBuddy around <strong>SDG 4: Quality Education</strong> reminded me that technology makes the strongest impact when it removes everyday friction—helping students keep materials accessible offline, exchange tips with peers, check definitions quickly, and study under comfortable lighting.
+            </p>
+          </div>
+
+          <aside class="timeline" aria-label="Course progression timeline">
+            <h3>Semester Progression</h3>
+            <ol class="timeline-list">
+              <li class="timeline-item">
+                <strong>Lab 1 &ndash; 2: UI &amp; State</strong>
+                <span>Declarative layouts, input handling, and reactive recomposition.</span>
+              </li>
+              <li class="timeline-item">
+                <strong>Lab 3: Material Design 3</strong>
+                <span>Consistent colour systems, typography, cards, and clean spacing.</span>
+              </li>
+              <li class="timeline-item">
+                <strong>Lab 4 &rarr; Project 1</strong>
+                <span>5-screen StudyBuddy with Compose Navigation and shared ViewModel.</span>
+              </li>
+              <li class="timeline-item">
+                <strong>Lab 5: Room Database</strong>
+                <span>Structured local persistence with <code class="inline-code">@Entity</code>, <code class="inline-code">@Dao</code>, and <code class="inline-code">@Database</code>.</span>
+              </li>
+              <li class="timeline-item">
+                <strong>Project 2: Full Integration</strong>
+                <span>7 screens adding Community Hub (Firestore), Smart Dictionary (REST API), and Eye-Care Monitor (<code class="inline-code">TYPE_LIGHT</code>).</span>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS & TECH STACK -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Capabilities</span>
+          <h2 class="section-title">Skills &amp; Tech Stack</h2>
+          <p class="section-desc">Languages, frameworks, persistence layers, networking tools, and hardware APIs applied confidently throughout this course.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>UI &amp; Architecture</h3>
+            <div class="tag-list">
+              <span class="skill-tag highlight">Kotlin</span>
+              <span class="skill-tag highlight">Jetpack Compose</span>
+              <span class="skill-tag">Material Design 3</span>
+              <span class="skill-tag">Compose Navigation</span>
+              <span class="skill-tag">AndroidX ViewModel</span>
+              <span class="skill-tag">MVVM Pattern</span>
+              <span class="skill-tag">DisposableEffect / Lifecycle</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Local &amp; Cloud Data</h3>
+            <div class="tag-list">
+              <span class="skill-tag highlight">Room Database</span>
+              <span class="skill-tag">SQLite (@Entity / @Dao)</span>
+              <span class="skill-tag highlight">Firebase Firestore</span>
+              <span class="skill-tag">Real-Time Listeners</span>
+              <span class="skill-tag">Offline Caching</span>
+              <span class="skill-tag">Firebase BoM 35.3.0</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Networking &amp; Web APIs</h3>
+            <div class="tag-list">
+              <span class="skill-tag highlight">REST API Integration</span>
+              <span class="skill-tag">HTTP GET Method</span>
+              <span class="skill-tag">HttpURLConnection</span>
+              <span class="skill-tag">Kotlin Coroutines (Dispatchers.IO)</span>
+              <span class="skill-tag">JSON Parsing (org.json)</span>
+              <span class="skill-tag">HTTP Status Handling (200/404)</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Hardware &amp; Tooling</h3>
+            <div class="tag-list">
+              <span class="skill-tag highlight">Ambient Light Sensor</span>
+              <span class="skill-tag">SensorManager (TYPE_LIGHT)</span>
+              <span class="skill-tag">Android Studio</span>
+              <span class="skill-tag">Device Mirroring &amp; Emulator</span>
+              <span class="skill-tag">Git &amp; GitHub</span>
+              <span class="skill-tag">GitHub Pages</span>
+              <span class="skill-tag">HTML5 &amp; Responsive CSS3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES & REFERENCES -->
+    <section id="resources" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Documentation &amp; Credits</span>
+          <h2 class="section-title">Resources &amp; References</h2>
+          <p class="section-desc">External APIs, Android libraries, official developer guides, and transparent acknowledgement of tools used during development.</p>
+        </div>
+
+        <div class="resources-grid">
+          <div class="resource-card">
+            <h3>APIs &amp; Libraries Used</h3>
+            <ul class="resource-list">
+              <li><a href="https://dictionaryapi.dev/" target="_blank" rel="noopener noreferrer">Free Dictionary API</a> (<code class="inline-code">api.dictionaryapi.dev/api/v2/entries/en/{word}</code>) &mdash; Live word definitions, phonetics, examples, and synonyms (no API key required).</li>
+              <li><a href="https://firebase.google.com/docs/firestore" target="_blank" rel="noopener noreferrer">Firebase Firestore</a> (BoM <code class="inline-code">35.3.0</code>) &mdash; Cloud database, real-time sync, and offline caching for Community Hub.</li>
+              <li><a href="https://developer.android.com/training/data-storage/room" target="_blank" rel="noopener noreferrer">AndroidX Room Persistence Library</a> &mdash; Local SQLite abstraction for offline storage.</li>
+              <li><a href="https://developer.android.com/develop/sensors-and-location/sensors/sensors_environment" target="_blank" rel="noopener noreferrer">Android Environment Sensors</a> &mdash; <code class="inline-code">SensorManager</code> &amp; <code class="inline-code">Sensor.TYPE_LIGHT</code> documentation.</li>
+            </ul>
+          </div>
+
+          <div class="resource-card">
+            <h3>Course &amp; Framework Guides</h3>
+            <ul class="resource-list">
+              <li><strong>TTTM2213</strong> &mdash; Mobile Application Programming Lab &amp; Project 2 Guidelines (2026).</li>
+              <li><a href="https://developer.android.com/compose" target="_blank" rel="noopener noreferrer">Jetpack Compose &amp; Material Design 3 Documentation</a>.</li>
+              <li><a href="https://developer.android.com/kotlin/coroutines" target="_blank" rel="noopener noreferrer">Kotlin Coroutines on Android</a> &mdash; Asynchronous I/O execution with <code class="inline-code">Dispatchers.IO</code>.</li>
+              <li><a href="https://sdgs.un.org/goals/goal4" target="_blank" rel="noopener noreferrer">United Nations SDG 4: Quality Education</a> &mdash; Theme alignment and colour reference (<code class="inline-code">#C5192D</code>).</li>
+            </ul>
+          </div>
+
+          <div class="resource-card">
+            <h3>AI Assistance Acknowledgement</h3>
+            <p>
+              AI tools (Google Gemini) were used ethically as a learning assistant during this project—specifically to clarify technical concepts (HTTP <code class="inline-code">GET</code>, Firestore real-time listeners, and sensor lifecycle management), troubleshoot Gradle Kotlin metadata compatibility issues, prepare VSR scripts and Live Q&amp;A practice responses, draft README documentation, and structure this single-file <code class="inline-code">index.html</code> e-Portfolio layout. All application integration, testing, video demonstrations, and final repository submissions were verified and performed independently.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <strong>Nur Faqihah binti Muhamad Faisal &middot; A212466</strong>
+        <span>a212466_NurFaqihah_DrNorizal_Project2 &middot; TTTM2213 Mobile Application Programming &middot; SDG 4: Quality Education &middot; &copy; 2026</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/a212466-nurfaqihah" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#projects">Projects</a>
+        <a href="#home">Back to Top &#8593;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var navLinks = document.getElementById('navLinks');
+      if (!toggle || !navLinks) return;
+
+      toggle.addEventListener('click', function () {
+        var isOpen = navLinks.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      var links = navLinks.querySelectorAll('a');
+      links.forEach(function (link) {
+        link.addEventListener('click', function () {
+          navLinks.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+
+    // Graceful fallback when optional screenshot PNGs are not yet uploaded
+    function handleScreenshotFallback(img) {
+      if (!img) return;
+      img.style.display = 'none';
+      var fallback = img.nextElementSibling;
+      if (fallback && fallback.classList.contains('screenshot-fallback')) {
+        fallback.classList.add('visible');
+      }
+    }
+
+    // Active section highlighting on scroll
+    (function () {
+      var sections = document.querySelectorAll('main section[id]');
+      var navItems = document.querySelectorAll('#navLinks a[href^="#"]');
+      if (!('IntersectionObserver' in window) || !sections.length || !navItems.length) return;
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var id = entry.target.getAttribute('id');
+            navItems.forEach(function (a) {
+              a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+            });
+          }
+        });
+      }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+
+      sections.forEach(function (section) {
+        observer.observe(section);
+      });
+    })();
+  </script>
+</body>
+</html>
