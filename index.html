@@ -715,6 +715,44 @@ footer a {
     height: 100%;
     border: none;
 }
+
+.screenshot-section {
+    margin-top: 15px;
+}
+
+.screenshot-toggle {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.screenshot-toggle:hover {
+    background-color: var(--dark-blue);
+}
+
+.screenshot-content {
+    display: none;
+    margin-top: 15px;
+}
+
+.screenshot-content.show {
+    display: block;
+}
+
+.lab-screenshot {
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    display: block;
+}
     
 </style>
 </head>
@@ -965,6 +1003,21 @@ footer a {
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowfullscreen>
                     </iframe>
+                </div>
+
+                <div class="screenshot-section">
+                    <button
+                        class="screenshot-toggle"
+                        onclick="toggleScreenshot('lab1-screenshot', this)">
+                        View Screenshot
+                    </button>
+                
+                    <div id="lab1-screenshot" class="screenshot-content">
+                        <img
+                            src="Downloads/lab1-screenshot.png"
+                            alt="Lab 1 Screenshot"
+                            class="lab-screenshot">
+                    </div>
                 </div>
 
                 <div class="reflection-text">
@@ -1873,5 +1926,19 @@ footer a {
     </div>
 </footer>
 
+<script>
+    function toggleScreenshot(id, button) {
+        const screenshot = document.getElementById(id);
+
+        screenshot.classList.toggle("show");
+
+        if (screenshot.classList.contains("show")) {
+            button.textContent = "Hide Screenshot";
+        } else {
+            button.textContent = "View Screenshot";
+        }
+    }
+</script>
+    
 </body>
 </html>
