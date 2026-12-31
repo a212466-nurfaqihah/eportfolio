@@ -716,8 +716,7 @@ footer a {
     border: none;
 }
 
-/* SCREENSHOT BUTTON */
-
+/* SCREENSHOT BUTTON AND GALLERY */
 .screenshot-section {
     margin-top: 15px;
 }
@@ -731,17 +730,14 @@ footer a {
     cursor: pointer;
     font-size: 14px;
     font-weight: 600;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-/* Hover */
 .screenshot-toggle:hover {
     background-color: var(--primary-dark);
     border-color: var(--primary-dark);
-    color: white;
 }
 
-/* Focus and active */
 .screenshot-toggle:focus,
 .screenshot-toggle:active {
     background-color: var(--primary);
@@ -750,7 +746,6 @@ footer a {
     outline: none;
 }
 
-/* Screenshot visibility */
 .screenshot-content {
     display: none;
     margin-top: 15px;
@@ -760,33 +755,31 @@ footer a {
     display: block;
 }
 
-/* Screenshot image */
-.lab-screenshot {
-    width: 100%;
-    max-width: 700px;
-    height: auto;
-    display: block;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-}
-
 .screenshot-gallery {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: flex-start;
     gap: 15px;
-    margin-top: 15px;
+    width: 100%;
 }
 
 .screenshot-gallery img {
-    width: calc(50% - 15px);
+    display: block;
+    width: calc(50% - 8px);
+    max-width: 100%;
     height: auto;
+    object-fit: contain;
     border-radius: 10px;
     border: 1px solid var(--border);
-    object-fit: contain;
 }
-    
+
+@media (max-width: 600px) {
+    .screenshot-gallery img {
+        width: 100%;
+    }
+}
+
 </style>
 </head>
 
@@ -836,8 +829,8 @@ footer a {
                 Bachelor of Computer Science (Hons) Majoring in Network Technology.
                 Welcome to my TTTM2213 Mobile Application Programming e-Portfolio.
                 Over the semester, I progressed from building single-screen
-                Jetpack Compose interfaces in Lab 1 to designing StudyBuddy
-                a connected, offline-readyand hardware-aware Android application
+                Jetpack Compose interfaces in Lab 1 to designing StudyBuddy,
+                a connected, offline-ready and hardware-aware Android application
                 powered by Room, Firebase Firestore, a REST Web API and an
                 Ambient Light Sensor.
             </p>
@@ -1046,10 +1039,11 @@ footer a {
                     </button>
                 
                     <div id="lab1-screenshot" class="screenshot-content">
+                        <div class="screenshot-gallery">
                         <img
-                            src="images/lab1.png"
-                            alt="Lab 1 Screenshot"
-                            class="lab-screenshot">
+                            src="images/lab1-screenshot.png"
+                            alt="Lab 1 Screenshot">
+                        </div>
                     </div>
                 </div>
 
@@ -1107,10 +1101,11 @@ footer a {
                     </button>
                 
                     <div id="lab2-screenshot" class="screenshot-content">
+                        <div class="screenshot-gallery">
                         <img
-                            src="images/lab2.jpeg"
-                            alt="Lab 2 Screenshot"
-                            class="lab-screenshot">
+                            src="images/lab2-screenshot.png"
+                            alt="Lab 2 Screenshot">
+                        </div>
                     </div>
                 </div>
 
@@ -1168,14 +1163,11 @@ footer a {
                     </button>
                 
                     <div id="lab3-screenshot" class="screenshot-content">
+                        <div class="screenshot-gallery">
                         <img
-                            src="images/lab3(1).jpeg"
-                            alt="Lab 3 Screenshot"
-                            class="lab-screenshot">
-                        <img
-                            src="images/lab3(2).jpeg"
-                            alt="Lab 3 Screenshot"
-                            class="lab-screenshot">
+                            src="images/lab3-screenshot.png"
+                            alt="Lab 3 Screenshot">
+                        </div>
                     </div>
                 </div>
 
@@ -1233,26 +1225,11 @@ footer a {
                     </button>
                 
                     <div id="lab4-screenshot" class="screenshot-content">
+                        <div class="screenshot-gallery">
                         <img
-                            src="images/lab4(1).jpeg"
-                            alt="Lab 3 Screenshot"
-                            class="lab-screenshot">
-                        <img
-                            src="images/lab4(2).jpeg"
-                            alt="Lab 3 Screenshot"
-                            class="lab-screenshot">
-                        <img
-                            src="images/lab4(3).jpeg"
-                            alt="Lab 3 Screenshot"
-                            class="lab-screenshot">
-                        <img
-                            src="images/lab4(4).jpeg"
-                            alt="Lab 3 Screenshot"
-                            class="lab-screenshot">
-                        <img
-                            src="images/lab4(5).jpeg"
-                            alt="Lab 3 Screenshot"
-                            class="lab-screenshot">
+                            src="images/lab4-screenshot.png"
+                            alt="Lab 4 Screenshot">
+                        </div>
                     </div>
                 </div>
 
@@ -1311,18 +1288,11 @@ footer a {
                     </button>
                 
                     <div id="lab5-screenshot" class="screenshot-content">
+                        <div class="screenshot-gallery">
                         <img
-                            src="images/lab5(1).jpeg"
-                            alt="Lab 3 Screenshot"
-                            class="lab-screenshot">
-                        <img
-                            src="images/lab5(2).jpeg"
-                            alt="Lab 3 Screenshot"
-                            class="lab-screenshot">
-                        <img
-                            src="images/lab5(3).jpeg"
-                            alt="Lab 3 Screenshot"
-                            class="lab-screenshot">
+                            src="images/lab5-screenshot.png"
+                            alt="Lab 5 Screenshot">
+                        </div>
                     </div>
                 </div>
 
@@ -1449,7 +1419,7 @@ footer a {
                     composable components and keep navigation routes
                     tidy so state stays synchronized as users move
                     back and forth. It also highlighted the limitation
-                    of in-memory data and motivating the jump to Room,
+                    of in-memory data and motivated the move to Room,
                     Firebase, REST APIs and hardware sensors in Project 2.
                 </p>
             </div>
@@ -1944,7 +1914,7 @@ footer a {
             <span class="section-number">07 · Documentation & Credits</span>
             <h2>Resources & References</h2>
             <p>
-                External APIs Android libraries, official developer
+                External APIs, Android libraries, official developer
                 guides and acknowledgement of tools used during development.
             </p>
         </div>
